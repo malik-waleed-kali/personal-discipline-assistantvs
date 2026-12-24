@@ -87,7 +87,7 @@ fun PrayerScreen(
                 }
             }
         }
-        lazyItems(prayerNames.size) { index ->
+        items(count = prayerNames.size) { index ->
             val name = prayerNames[index]
             val task = prayers.firstOrNull { it.occurrence.titleSnapshot.startsWith(name, ignoreCase = true) }
             Card {
@@ -259,7 +259,7 @@ fun CalendarScreen(
             userScrollEnabled = false,
             contentPadding = PaddingValues(2.dp)
         ) {
-            gridItems(cells.size) { index ->
+            items(count = cells.size) { index ->
                 val date = cells[index]
                 if (date == null) {
                     Box(Modifier.size(42.dp))
